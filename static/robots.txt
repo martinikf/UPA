@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pupa.martinikf.com/sitemap.xml

@@ -1,3 +1,5 @@
+Demo: https://pupa.martinikf.com/
+
 ## Structure
 ### /src
 - SvelteKit app
