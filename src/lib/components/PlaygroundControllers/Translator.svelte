@@ -44,7 +44,7 @@
 		<Button
 			color="primary"
 			class="w-full"
-			on:click={translate}
+			onclick={translate}
 			disabled="{textInput.trim().length < 1}"
 		>
 			Přeložit

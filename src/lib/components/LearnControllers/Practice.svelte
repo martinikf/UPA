@@ -30,7 +30,7 @@
 
 	let messageVisible : boolean = false;
 	let messageString : string = '';
-	let messageColor : string = '';
+	let messageColor: 'red' | 'green' = 'green';
 
 	/**
 	 * Pre-filtered dictionary containing only the learned words, organized by language.
@@ -85,7 +85,7 @@
 	 * Displays a feedback message (Alert) for a short duration.
 	 * @param str - The message string to display.
 	 */
-	function displayMessage(str: string, color: string){
+	function displayMessage(str: string, color: 'red' | 'green'){
 		messageString = str;
 		messageColor = color;
 
@@ -160,7 +160,7 @@
 				color="primary"
 				class="w-full"
 				disabled={(learnedLanguageSets[selectedLanguageSet].length === 0 && !practiceAllSigns)}
-				on:click={createNewSentence}
+				onclick={createNewSentence}
 			>
 				Spustit
 			</Button>
@@ -168,7 +168,7 @@
 			<Button
 				color="blue"
 				class="w-full"
-				on:click={replayAnimation}
+				onclick={replayAnimation}
 				disabled={sentence.length < 1}
 			>
 				Přehrát znovu
@@ -193,7 +193,7 @@
 			<Button
 				color="green"
 				class="w-full md:col-span-2"
-				on:click={checkAnswer}
+				onclick={checkAnswer}
 				disabled={userInput.length < 1 || sentence.length < 1}
 			>
 				Zkontrolovat

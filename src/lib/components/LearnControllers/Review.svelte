@@ -101,7 +101,7 @@
 					Česká jednoruční prstová abeceda
 				</Heading>
 				<div class="flex flex-wrap gap-2">
-					{#each data as letter}
+					{#each data as letter (letter)}
 						{#if letter.language === Language.CzechFingerOneHand}
 							<button
 								class="px-4 py-2 rounded-lg font-semibold transition-colors
@@ -109,8 +109,8 @@
                                         ? 'bg-green-600 text-white'
                                         : 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200'}
                                     hover:bg-green-500 dark:hover:bg-gray-600"
-								on:dblclick={() => markAsLearned(letter)}
-								on:click={() => animate(letter.str, letter.language)}
+								ondblclick={() => markAsLearned(letter)}
+								onclick={() => animate(letter.str, letter.language)}
 							>
 								{letter.str}
 							</button>
@@ -125,7 +125,7 @@
 					Česká dvouruční prstová abeceda
 				</Heading>
 				<div class="flex flex-wrap gap-2">
-					{#each data as letter}
+					{#each data as letter (letter)}
 						{#if letter.language === Language.CzechFingerTwoHand}
 							<button
 								class="px-4 py-2 rounded-lg font-semibold transition-colors
@@ -133,8 +133,8 @@
                                         ? 'bg-green-600 text-white'
                                         : 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200'}
                                     hover:bg-green-500 dark:hover:bg-gray-600"
-								on:dblclick={() => markAsLearned(letter)}
-								on:click={() => animate(letter.str, letter.language)}
+								ondblclick={() => markAsLearned(letter)}
+								onclick={() => animate(letter.str, letter.language)}
 							>
 								{letter.str}
 							</button>
@@ -154,12 +154,12 @@
 					type="text"
 					placeholder="Vyhledávač..."
 					bind:value={searchInput}
-					on:keyup={SearchInputOnChange}
+					onkeyup={SearchInputOnChange}
 					class="w-full mb-4"
 				/>
 
 				<div class="flex flex-wrap gap-2">
-					{#each wordsToShow as word}
+					{#each wordsToShow as word (word)}
 						{#if word.language == Language.Czech}
 							<button
 								class="px-4 py-2 rounded-lg transition-colors
@@ -167,8 +167,8 @@
                                         ? 'bg-green-600 text-white'
                                         : 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200'}
                                     hover:bg-green-500 dark:hover:bg-gray-600"
-								on:dblclick={() => markAsLearned(word)}
-								on:click={() => animate(word.str, word.language)}
+								ondblclick={() => markAsLearned(word)}
+								onclick={() => animate(word.str, word.language)}
 							>
 								{word.str}
 							</button>

@@ -175,21 +175,21 @@
 
 </script>
 
-<svelte:window on:keydown={handleKeyPress} />
+<svelte:window onkeydown={handleKeyPress} />
 
 <div class="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-sm space-y-4">
 	<P class="text-gray-700 dark:text-gray-300">Režim rozpoznávání</P>
 	<div class="flex gap-2">
 		<Button
-			color={automaticMode ? 'blue' : 'none'}
-			on:click={automatic}
+			color={automaticMode ? 'blue' : 'alternative'}
+			onclick={automatic}
 			class="flex-1"
 		>
 			Automatický
 		</Button>
 		<Button
-			color={!automaticMode ? 'blue' : 'none'}
-			on:click={manual}
+			color={!automaticMode ? 'blue' : 'alternative'}
+			onclick={manual}
 			class="flex-1"
 		>
 			Manuální
@@ -199,17 +199,17 @@
 	<div class="border-b border-gray-200 dark:border-gray-700 my-2"></div>
 
 	<div class="flex gap-2">
-		<Button color="red" class="flex-1" on:click={deleteText}>
+		<Button color="red" class="flex-1" onclick={deleteText}>
 			Smazat text
 		</Button>
-		<Button color="blue" class="flex-1" on:click={playText}>
+		<Button color="blue" class="flex-1" onclick={playText}>
 			Přehrát text
 		</Button>
 	</div>
 
 	{#if !automaticMode}
 		<div class="space-y-3">
-			<Button color="primary" class="w-full" on:click={confirm}>
+			<Button color="primary" class="w-full" onclick={confirm}>
 				Potvrdit aktuální znak
 			</Button>
 		</div>

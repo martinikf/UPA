@@ -33,7 +33,7 @@
 	let messageVisible: boolean = false;
 	const SUCCESS_MESSAGE_DURATION = 3000;
 	let alertMessage : string = "";
-	let messageColor: string = "green";
+	let messageColor: 'orange' | 'green' = "green";
 
 	/**
 	 * Selects random word from words list and plays animation
@@ -105,7 +105,7 @@
 	 * Displays a message for a short duration
 	 * @param msg - Message to display
 	 */
-	function displayMessage(msg: string, color: string) {
+	function displayMessage(msg: string, color: 'orange' | 'green') {
 		alertMessage = msg;
 		messageVisible = true;
 		messageColor = color;
@@ -125,7 +125,7 @@
 		<Button
 			color="green"
 			class="w-full"
-			on:click={newWordOnClick}
+			onclick={newWordOnClick}
 		>
 			Vytvořit nové náhodné slovo
 		</Button>
@@ -140,7 +140,7 @@
 			<Button
 				color="primary"
 				class="w-full col-span-2"
-				on:click={checkAnswer}
+				onclick={checkAnswer}
 				disabled={randomWord.length < 1}
 			>
 				Zkontrolovat
@@ -149,7 +149,7 @@
 			<Button
 				color="blue"
 				class="w-full"
-				on:click={replay}
+				onclick={replay}
 				disabled={randomWord.length < 1}
 			>
 				Přehrát znovu
@@ -158,7 +158,7 @@
 			<Button
 				color="red"
 				class="w-full"
-				on:click={giveUp}
+				onclick={giveUp}
 				disabled={randomWord.length < 1}
 			>
 				Prozradit

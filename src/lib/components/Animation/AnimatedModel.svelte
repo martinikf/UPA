@@ -29,9 +29,9 @@ Command: npx @threlte/gltf@2.0.3 path\Model.glb --root /models/ --types --printw
 	 */
 
 	// Import required dependencies for 3D rendering and animation
-	import type * as THREE from 'three';
 	import { Group } from 'three';
-	import { type Events, forwardEventHandlers, type Props, type Slots, T } from '@threlte/core';
+	import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+	import { T } from '@threlte/core';
 	import { useGltf, useGltfAnimations } from '@threlte/extras';
 
 	// Import custom types and enums
@@ -39,17 +39,11 @@ Command: npx @threlte/gltf@2.0.3 path\Model.glb --root /models/ --types --printw
 	import { Language } from '$lib/models/Word';
 	import { ActionOffset } from '$lib/models/ActionOffset';
 
-	type $$Props = Props<THREE.Group>;
-	type $$Events = Events<THREE.Group>;
-	type $$Slots = Slots<THREE.Group> & { fallback: {}; error: { error: any } };
-
 	// Initialize 3D group and load GLTF model with Draco compression
 	const ref = new Group();
-	const gltf = useGltf<GLTFResult>('/models/Model.glb', {
-		useDraco: true
-	});
-	const { actions, mixer } = useGltfAnimations<ActionName>(gltf, ref);
-	const component = forwardEventHandlers();
+	const dracoLoader = new DRACOLoader().setDecoderPath('/draco/');
+	const gltf = useGltf<GLTFResult>('/models/Model.glb', { dracoLoader });
+	const { actions, mixer } = useGltfAnimations<ActionName>(() => $gltf, () => ref);
 
 	/** Variable to display current letter in animation */
 	export let letterDisplay: string = '-';
@@ -144,8 +138,8 @@ Command: npx @threlte/gltf@2.0.3 path\Model.glb --root /models/ --types --printw
 	 * @constructor
 	 */
 	function LoadAnimatedWords() : string[]{
-		animatedWords = actions?.current
-			? Object.keys(actions.current)
+		animatedWords = $actions
+			? Object.keys($actions)
 				.filter(key => key.includes("Word"))
 				.map(key => key.replace("ActionWord", ""))
 			: [];
@@ -387,7 +381,7 @@ Command: npx @threlte/gltf@2.0.3 path\Model.glb --root /models/ --types --printw
 </script>
 
 <!-- Main 3D component render -->
-<T is={ref} dispose={true} {...$$restProps} bind:this={$component} position={[0, -1.5, 0]}>
+<T is={ref} dispose={true} {...$$restProps} position={[0, -1.5, 0]}>
 	{#await gltf}
 		<slot name="fallback" />
 	{:then gltf}

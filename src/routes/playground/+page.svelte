@@ -134,13 +134,13 @@
 			<div class="flex flex-wrap gap-2">
 				<Button
 					color={mode === PlaygroundMode.Translator ? 'blue' : 'dark'}
-					on:click={() => changeMode(PlaygroundMode.Translator)}
+					onclick={() => changeMode(PlaygroundMode.Translator)}
 				>
 					Překladač
 				</Button>
 				<Button
 					color={mode === PlaygroundMode.Practice ? 'blue' : 'dark'}
-					on:click={() => changeMode(PlaygroundMode.Practice)}
+					onclick={() => changeMode(PlaygroundMode.Practice)}
 				>
 					Odezírání
 				</Button>
@@ -152,7 +152,7 @@
 					<Toggle
 						color="red"
 						checked={webcam}
-						on:change={toggleWebcam}
+						onchange={toggleWebcam}
 						class="mx-auto"
 						disabled={disabledToggle}
 					/>
@@ -166,21 +166,21 @@
 				<div class="flex flex-nowrap gap-2 justify-end">
 					<Button
 						color={mode === PlaygroundMode.Spelling ? 'blue' : 'dark'}
-						on:click={() => changeMode(PlaygroundMode.Spelling)}
+						onclick={() => changeMode(PlaygroundMode.Spelling)}
 						disabled={!webcam}
 					>
 						Znakování
 					</Button>
 					<Button
 						color={mode === PlaygroundMode.Transcript ? 'blue' : 'dark'}
-						on:click={() => changeMode(PlaygroundMode.Transcript)}
+						onclick={() => changeMode(PlaygroundMode.Transcript)}
 						disabled={!webcam}
 					>
 						Přepis
 					</Button>
 					<Button
 						color={mode === PlaygroundMode.Interactive ? 'blue' : 'dark'}
-						on:click={() => changeMode(PlaygroundMode.Interactive)}
+						onclick={() => changeMode(PlaygroundMode.Interactive)}
 						disabled={!webcam}
 					>
 						Procvičování

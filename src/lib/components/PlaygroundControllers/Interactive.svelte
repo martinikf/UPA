@@ -158,10 +158,10 @@
 		/>
 
 		<div class="grid grid-cols-2 gap-3">
-			<Button color="primary" class="w-full" on:click={start}>
+			<Button color="primary" class="w-full" onclick={start}>
 				Spustit
 			</Button>
-			<Button color="blue" class="w-full" on:click={replay} disabled="{currentChar.length < 1}">
+			<Button color="blue" class="w-full" onclick={replay} disabled="{currentChar.length < 1}">
 				Přehrát znovu
 			</Button>
 		</div>

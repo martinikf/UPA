@@ -46,7 +46,7 @@
 					max = "4"
 					step = "0.2"
 					bind:value = {speed}
-					on:change = { () => {model?.changeSpeed(speed);} }
+					onchange = { () => {model?.changeSpeed(speed);} }
 					size="md"
 					class="mt-2 ml-2"/>
 	</div>
@@ -54,11 +54,11 @@
 	<!-- Reset and pause/resume buttons-->
 	<div>
 		<ButtonGroup>
-			<Button size="xs" on:click={() => {	resetOnClick(); }}>
+			<Button size="xs" onclick={() => {	resetOnClick(); }}>
 				<RefreshOutline />
 			</Button>
 
-			<Button size="xs" on:click={() => { pauseResumeOnClick();	}} >
+			<Button size="xs" onclick={() => { pauseResumeOnClick();	}} >
 				{#if paused}
 					<PlayOutline />
 				{:else}

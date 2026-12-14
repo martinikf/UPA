@@ -30,7 +30,6 @@
 	import type { GestureProbability } from '$lib/models/GestureProbability';
 	import type {Classificator} from '$lib/handlers/Classificator'
 	import { processLandmarks } from '$lib/handlers/LandmarksProcessor';
-	import { ClassificatorNN } from '$lib/handlers/ClassificatorNN';
 	import { ClassificatorDF } from '$lib/handlers/ClassificatorDF';
 	import AbsoluteCenteredLoadingCircle from '$lib/components/Shared/AbsoluteCenteredLoadingCircle.svelte';
 
@@ -54,7 +53,6 @@
 	/** Flag controlling video feed visibility */
 	let showVideo: boolean = true;
 	/** Timestamp of last prediction for frame rate control */
-	let lastTimeMs: number = 0; // used for measuring time between frames
 	/** Threshold for gesture recognition [0, 1]*/
 	export let gestureConfidenceThreshold: number = 0.8;
 
@@ -109,10 +107,10 @@
 	 * Must be called before any hand detection can occur
 	 */
 	async function createHandLandmarker() {
-		const vision = await FilesetResolver.forVisionTasks('wasm-taskvision');
+		const vision = await FilesetResolver.forVisionTasks('/wasm-taskvision');
 		handLandmarker = await HandLandmarker.createFromOptions(vision, {
 			baseOptions: {
-				modelAssetPath: `models/hand_landmarker.task`,
+				modelAssetPath: `/models/hand_landmarker.task`,
 				delegate: 'GPU'
 			},
 			runningMode: 'VIDEO',
@@ -165,8 +163,6 @@
 
 		let startTimeMs = performance.now();
 		// Performance monitoring
-		// console.log(startTimeMs - lastTimeMs + ' ms'); // time to render one frame
-		lastTimeMs = startTimeMs;
 
 		// Run hand detection
 		let results: HandLandmarkerResult = handLandmarker.detectForVideo(video, startTimeMs);
@@ -265,8 +261,8 @@
 		<canvas class="output_canvas absolute left-0 top-0 w-full h-full" id="output_canvas" width="2000" height="1500"></canvas>
 	</div>
 	<button
-		id="toggle_show_video" class="bg-transparent border-0 p-0 m-0 absolute top-0 right-0 w-full h-full"
-		on:click={() => {
+		id="toggle_show_video" aria-label="Přepnout náhled kamery" class="bg-transparent border-0 p-0 m-0 absolute top-0 right-0 w-full h-full"
+		onclick={() => {
 						toggleShowVideo();
 					}}
 	></button>

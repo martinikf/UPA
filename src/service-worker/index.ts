@@ -1,16 +1,17 @@
 // https://svelte.dev/docs/kit/service-workers#Inside-the-service-worker
 /// <reference types="@sveltejs/kit" />
 
-// @ts-nocheck
-import { build, files, version } from '$service-worker';
+import { self } from '$app/service-worker';
+import { version } from '$app/env';
+import { assets, immutable, prerendered } from '$app/manifest';
 
 // Create a unique cache name for this deployment
 const CACHE = `cache-${version}`;
 
 const ASSETS = [
-	...build, // the app itself
-	...files // everything in `static`
-];
+	...immutable, ...prerendered, // the app itself
+	...assets // everything in `static`
+].map(({ path }) => path);
 
 self.addEventListener('install', (event) => {
 	// Create a new cache and add all files to it
@@ -43,7 +44,8 @@ self.addEventListener('fetch', (event) => {
 
 		// `build`/`files` can always be served from the cache
 		if (ASSETS.includes(url.pathname)) {
-			return cache.match(url.pathname);
+			const cached = await cache.match(url.pathname);
+			if (cached) return cached;
 		}
 
 		// for everything else, try the network first, but
@@ -57,7 +59,7 @@ self.addEventListener('fetch', (event) => {
 
 			return response;
 		} catch {
-			return cache.match(event.request);
+			return (await cache.match(event.request)) ?? Response.error();
 		}
 	}
 

@@ -3,3 +3,5 @@ node_modules
 build
 python_recognition
 text
+static/wasm-taskvision
+static/draco

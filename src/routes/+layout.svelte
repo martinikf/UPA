@@ -1,9 +1,10 @@
 <script>
 	import '../app.css';
 	import { DarkMode, Navbar, NavBrand, NavHamburger, NavLi, NavUl } from 'flowbite-svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
-	$: activeUrl = $page.url.pathname;
+	const { children } = $props();
+	let activeUrl = $derived(page.url.pathname);
 	let activeClass = 'text-orange-600 dark:text-orange-400 font-semibold border-b-2 border-orange-600 dark:border-orange-400';
 	let nonActiveClass = 'text-gray-700 hover:text-orange-600 dark:text-gray-300 dark:hover:text-orange-400 transition-colors duration-200';
 </script>
@@ -39,7 +40,7 @@
 	</Navbar>
 </header>
 
-<slot class="min-h-[calc(100vh-4rem)] max-w-screen-2xl m-auto" />
+{@render children?.()}
 
 <style>
   .gradient-text {

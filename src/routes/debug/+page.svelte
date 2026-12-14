@@ -64,15 +64,15 @@
 		</div>
 	</div>
 
-	<button on:click={reset}>Reset</button>
+	<button onclick={reset}>Reset</button>
 	<ul>
-		{#each sorted as key}
+		{#each sorted as key (key)}
 			<li>{key}: {letterFrequency[key]}</li>
 		{/each}
 	</ul>
 
 	<ul>
-	{#each lastMsg as value}
+	{#each lastMsg as value (value)}
 		<li>{value.letter} : {value.probability}</li>
 	{/each}
 	</ul>

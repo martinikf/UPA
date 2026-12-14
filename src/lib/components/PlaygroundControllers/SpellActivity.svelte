@@ -196,7 +196,7 @@
 		</div>
 
 		<div class="grid grid-cols-1 gap-4">
-			<Button color="primary" class="w-full" on:click={newWordOnClick}>
+			<Button color="primary" class="w-full" onclick={newWordOnClick}>
 				Vytvořit nové náhodné slovo
 			</Button>
 
@@ -212,7 +212,7 @@
 				<Button
 					color="green"
 					class="w-full mt-2"
-					on:click={customWordOnClick}
+					onclick={customWordOnClick}
 					disabled={customWord.length < 1}
 				>
 					Nastavit vlastní slovo
@@ -221,7 +221,7 @@
 
 			<div class="border-b border-gray-200 dark:border-gray-700 my-2"></div>
 
-			<Button color="blue" class="w-full" on:click={showWord}>
+			<Button color="blue" class="w-full" onclick={showWord}>
 				Ukázat aktuální slovo v animaci
 			</Button>
 		</div>
