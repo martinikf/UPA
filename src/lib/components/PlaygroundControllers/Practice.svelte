@@ -8,11 +8,11 @@
 	 *
 	 * Requires the AnimatedModel component to be passed as a prop
 	 */
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import { Language } from '$lib/models/Word';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import { Language } from '#lib/models/Word.ts';
 	import { Alert, Button, Input } from 'flowbite-svelte';
-	import { replaceCzechDiacriticsAndNormalize } from '$lib/helpers/TextHelper';
-	import LanguageSelector from '$lib/components/Shared/LanguageSelector.svelte';
+	import { replaceCzechDiacriticsAndNormalize } from '#lib/helpers/TextHelper.ts';
+	import LanguageSelector from '#lib/components/Shared/LanguageSelector.svelte';
 
 	export let model: Model;
 

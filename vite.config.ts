@@ -3,6 +3,6 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-	plugins: [sveltekit({ adapter: adapter({ precompress: false }), alias: { '$lib': 'src/lib' } })],
+	plugins: [sveltekit({ adapter: adapter({ precompress: false }) })],
 	ssr: { noExternal: ['three'] }
 });

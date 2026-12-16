@@ -35,9 +35,9 @@ Command: npx @threlte/gltf@2.0.3 path\Model.glb --root /models/ --types --printw
 	import { useGltf, useGltfAnimations } from '@threlte/extras';
 
 	// Import custom types and enums
-	import type { ActionName, GLTFResult } from '$lib/models/AnimationTypes';
-	import { Language } from '$lib/models/Word';
-	import { ActionOffset } from '$lib/models/ActionOffset';
+	import type { ActionName, GLTFResult } from '#lib/models/AnimationTypes.ts';
+	import { Language } from '#lib/models/Word.ts';
+	import { ActionOffset } from '#lib/models/ActionOffset.ts';
 
 	// Initialize 3D group and load GLTF model with Draco compression
 	const ref = new Group();
@@ -53,6 +53,8 @@ Command: npx @threlte/gltf@2.0.3 path\Model.glb --root /models/ --types --printw
 
 	/** Holder for rest animation ActionName */
 	const restAction: ActionName = 'ActionRest';
+	export let ready = false;
+	$: ready = Boolean($actions[restAction]);
 	let currentActionName: ActionName = restAction; //Default action = rest
 
 	// Internal state variables

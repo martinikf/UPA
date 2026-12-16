@@ -1,13 +1,13 @@
 <script lang="ts">
 
-	import GestureRecognition from '$lib/components/Recognition/GestureRecognition.svelte';
+	import GestureRecognition from '#lib/components/Recognition/GestureRecognition.svelte';
 
-	import Scene from '$lib/components/Animation/Scene.svelte';
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import ControlRow from '$lib/components/Animation/ControlRow.svelte';
+	import Scene from '#lib/components/Animation/Scene.svelte';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import ControlRow from '#lib/components/Animation/ControlRow.svelte';
 
 	// Import types
-	import type { GestureProbability } from '$lib/models/GestureProbability';
+	import type { GestureProbability } from '#lib/models/GestureProbability.ts';
 
 
 	let scene: Scene;

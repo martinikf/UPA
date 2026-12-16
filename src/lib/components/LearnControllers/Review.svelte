@@ -10,8 +10,8 @@
 	 * Requires data - list of Words
 	 */
 
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import { Language, Word } from '$lib/models/Word';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import { Language, Word } from '#lib/models/Word.ts';
 	import { Heading, Hr, Input, P } from 'flowbite-svelte';
 
 	export let model: Model;

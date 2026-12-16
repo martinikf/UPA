@@ -6,7 +6,7 @@
 	 * @prop {Language} selectedLanguageSet - The currently selected language value (bindable).
 	 * @prop {(event: Event) => void} [onChange=() => {}] - Optional callback function triggered when the selection changes.
 	 */
-	import { Language } from '$lib/models/Word.js';
+	import { Language } from '#lib/models/Word.ts';
 	import { Label, Select } from 'flowbite-svelte';
 
 	/** The currently selected language value. Bindable property. */

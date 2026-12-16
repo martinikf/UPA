@@ -1,4 +1,4 @@
-import type { GestureProbability } from '$lib/models/GestureProbability';
+import type { GestureProbability } from '#lib/models/GestureProbability.ts';
 
 /**
  * Interface for classificator implementation

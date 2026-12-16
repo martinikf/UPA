@@ -9,15 +9,15 @@
 	 *
 	 */
 
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import Scene from '$lib/components/Animation/Scene.svelte';
-	import ControlRow from '$lib/components/Animation/ControlRow.svelte';
-	import { Language, Word } from '$lib/models/Word';
-	import { LearnMode } from '$lib/models/LearnMode';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import Scene from '#lib/components/Animation/Scene.svelte';
+	import ControlRow from '#lib/components/Animation/ControlRow.svelte';
+	import { Language, Word } from '#lib/models/Word.ts';
+	import { LearnMode } from '#lib/models/LearnMode.ts';
 
-	import Review from '$lib/components/LearnControllers/Review.svelte';
-	import Practice from '$lib/components/LearnControllers/Practice.svelte';
-	import Learn from '$lib/components/LearnControllers/Learn.svelte';
+	import Review from '#lib/components/LearnControllers/Review.svelte';
+	import Practice from '#lib/components/LearnControllers/Practice.svelte';
+	import Learn from '#lib/components/LearnControllers/Learn.svelte';
 	import { TabItem, Tabs } from 'flowbite-svelte';
 
 	let scene: Scene;

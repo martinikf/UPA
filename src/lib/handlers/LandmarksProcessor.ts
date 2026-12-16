@@ -1,5 +1,5 @@
 // https://github.com/kinivi/hand-gesture-recognition-mediapipe
-import { Landmark2d, Landmark3d } from '$lib/models/Landmark';
+import { Landmark2d, Landmark3d } from '#lib/models/Landmark.ts';
 
 /**
  * Processes the extracted landmarks from MediaPipe

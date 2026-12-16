@@ -1,6 +1,6 @@
-import type { Classificator } from '$lib/handlers/Classificator';
-import * as tf from '@tensorflow/tfjs-core';
-import { GestureProbability } from '$lib/models/GestureProbability';
+import type { Classificator } from './Classificator';
+import * as tf from '@tensorflow/tfjs';
+import { GestureProbability } from '../models/GestureProbability';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error
@@ -41,7 +41,10 @@ const letters = [
 export class ClassificatorDF implements Classificator {
 	model: tfdf.TFDFModel | undefined = undefined;
 
-	constructor() {}
+	dispose() {
+		this.model?.dispose();
+		this.model = undefined;
+	}
 
 	/**
 	 * Method to check if classificator is loaded
@@ -77,23 +80,21 @@ export class ClassificatorDF implements Classificator {
 			}
 		}
 
-		// Build input
-		const inputDict: { [key: string]: tf.Tensor } = {};
-		for (let i = 0; i < 42; i++) {
-			inputDict[`f${i + 1}`] = tf.tensor([landmarks[i]]);
+		const inputs: Record<string, tf.Tensor> = {};
+		let output: tf.Tensor | undefined;
+		try {
+			for (let i = 0; i < 42; i++) {
+				inputs[`f${i + 1}`] = tf.tensor([landmarks[i]]);
+			}
+
+			output = (await this.model.executeAsync(inputs)) as tf.Tensor;
+			const values = await output.data();
+			// The shipped TFDF export places class scores in the second block.
+			const offset = letters.length;
+			return letters.map((letter, i) => new GestureProbability(letter, values[offset + i]));
+		} finally {
+			tf.dispose(inputs);
+			output?.dispose();
 		}
-
-		// TODO: Throws console warning that it should use only execute, yet execute throws error
-		const output = (await this.model.executeAsync(inputDict)) as tf.Tensor;
-
-		// TODO: Figure out why the output is shifted by 28 places (num of categories)
-		const probabilitiesOff = (await output.data()) as Float32Array;
-		const probabilities = probabilitiesOff.slice(28, 28 + 28);
-
-		const gestureProbabilities: GestureProbability[] = [];
-		for (let i = 0; i < probabilities.length; i++) {
-			gestureProbabilities.push(new GestureProbability(letters[i], probabilities[i]));
-		}
-		return gestureProbabilities;
 	}
 }

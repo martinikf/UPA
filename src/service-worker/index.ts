@@ -1,66 +1,68 @@
-// https://svelte.dev/docs/kit/service-workers#Inside-the-service-worker
-/// <reference types="@sveltejs/kit" />
-
 import { self } from '$app/service-worker';
 import { version } from '$app/env';
 import { assets, immutable, prerendered } from '$app/manifest';
 
-// Create a unique cache name for this deployment
-const CACHE = `cache-${version}`;
+const prefix = 'pupa-';
+const cacheName = prefix + version;
+const paths = new Set([...immutable, ...prerendered, ...assets].map(({ path }) => path));
 
-const ASSETS = [
-	...immutable, ...prerendered, // the app itself
-	...assets // everything in `static`
-].map(({ path }) => path);
-
+// Keep large optional downloads out of installation, including lazy JS chunks.
 self.addEventListener('install', (event) => {
-	// Create a new cache and add all files to it
-	async function addFilesToCache() {
-		const cache = await caches.open(CACHE);
-		await cache.addAll(ASSETS);
-	}
-
-	event.waitUntil(addFilesToCache());
+	event.waitUntil(
+		caches
+			.open(cacheName)
+			.then((cache) => cache.addAll(['/manifest.json', '/favicon.png', '/icon512.png']))
+	);
 });
 
 self.addEventListener('activate', (event) => {
-	// Remove previous cached data from disk
-	async function deleteOldCaches() {
-		for (const key of await caches.keys()) {
-			if (key !== CACHE) await caches.delete(key);
-		}
-	}
-
-	event.waitUntil(deleteOldCaches());
+	event.waitUntil(
+		caches
+			.keys()
+			.then((keys) =>
+				Promise.all(
+					keys
+						.filter((key) => key.startsWith(prefix) && key !== cacheName)
+						.map((key) => caches.delete(key))
+				)
+			)
+	);
 });
 
 self.addEventListener('fetch', (event) => {
-	// ignore POST requests etc
-	if (event.request.method !== 'GET') return;
+	const { request } = event;
+	const url = new URL(request.url);
+	if (
+		request.method !== 'GET' ||
+		url.origin !== self.location.origin ||
+		request.headers.has('range')
+	)
+		return;
+
+	const asset = paths.has(url.pathname.slice(1));
+	if (!asset && request.mode !== 'navigate') return;
 
 	async function respond() {
-		const url = new URL(event.request.url);
-		const cache = await caches.open(CACHE);
-
-		// `build`/`files` can always be served from the cache
-		if (ASSETS.includes(url.pathname)) {
-			const cached = await cache.match(url.pathname);
+		const cache = await caches.open(cacheName);
+		if (asset) {
+			const cached = await cache.match(request);
 			if (cached) return cached;
 		}
 
-		// for everything else, try the network first, but
-		// fall back to the cache if we're offline
+		let response;
 		try {
-			const response = await fetch(event.request);
-
-			if (response.status === 200) {
-				cache.put(event.request, response.clone());
-			}
-
-			return response;
-		} catch {
-			return (await cache.match(event.request)) ?? Response.error();
+			response = await fetch(request);
+		} catch (error) {
+			const cached = await cache.match(request);
+			if (cached) return cached;
+			throw error;
 		}
+
+		if (response.status === 200) {
+			// A full disk must never prevent an otherwise successful load.
+			event.waitUntil(cache.put(request, response.clone()).catch((error) => console.warn(error)));
+		}
+		return response;
 	}
 
 	event.respondWith(respond());

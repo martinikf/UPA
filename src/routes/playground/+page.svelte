@@ -11,23 +11,22 @@
 	 *
 	 */
 
-	import GestureRecognition from '$lib/components/Recognition/GestureRecognition.svelte';
-	import Scene from '$lib/components/Animation/Scene.svelte';
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import ControlRow from '$lib/components/Animation/ControlRow.svelte';
+	import GestureRecognition from '#lib/components/Recognition/GestureRecognition.svelte';
+	import Scene from '#lib/components/Animation/Scene.svelte';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import ControlRow from '#lib/components/Animation/ControlRow.svelte';
 
 	// Import modes
-	import Translator from '$lib/components/PlaygroundControllers/Translator.svelte';
-	import Practice from '$lib/components/PlaygroundControllers/Practice.svelte';
-	import SpellActivity from '$lib/components/PlaygroundControllers/SpellActivity.svelte';
-	import Transcript from '$lib/components/PlaygroundControllers/Transcript.svelte';
-	import Interactive from '$lib/components/PlaygroundControllers/Interactive.svelte';
+	import Translator from '#lib/components/PlaygroundControllers/Translator.svelte';
+	import Practice from '#lib/components/PlaygroundControllers/Practice.svelte';
+	import SpellActivity from '#lib/components/PlaygroundControllers/SpellActivity.svelte';
+	import Transcript from '#lib/components/PlaygroundControllers/Transcript.svelte';
+	import Interactive from '#lib/components/PlaygroundControllers/Interactive.svelte';
 
 	// Import types
-	import type { GestureProbability } from '$lib/models/GestureProbability';
-	import { PlaygroundMode } from '$lib/models/PlaygroundMode';
+	import type { GestureProbability } from '#lib/models/GestureProbability.ts';
+	import { PlaygroundMode } from '#lib/models/PlaygroundMode.ts';
 	import { Button, Toggle } from 'flowbite-svelte';
-	import { beforeNavigate } from '$app/navigation';
 
 	// State
 	let mode: PlaygroundMode = PlaygroundMode.Translator;
@@ -37,6 +36,7 @@
 	// References
 	let scene: Scene;
 	let model: Model;
+	let modelReady = false;
 	let transcript: Transcript;
 	let spellActivity: SpellActivity;
 	let interactive: Interactive;
@@ -114,15 +114,6 @@
 		handleModeChange();
 	}
 
-	/**
-	 * Svelte lifecycle function called before navigating away from the page.
-	 * Ensures the webcam is disabled to release the resource.
-	 */
-	beforeNavigate(() => {
-		if(gestureRecognition){
-			gestureRecognition.disableCam();
-		}
-	});
 </script>
 
 
@@ -194,7 +185,7 @@
 			<!-- Animation -->
 		<div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm md:w-full w-11/12 mx-auto">
 			<div class="bg-gradient-to-b from-blue-400 to-yellow-600 h-64 rounded-xl border-2 border-gray-200 dark:border-gray-700 relative">
-				<Scene bind:model bind:this={scene} showLetter={displayLetter} />
+				<Scene bind:model bind:ready={modelReady} bind:this={scene} showLetter={displayLetter} />
 			</div>
 			<ControlRow bind:this={controlRow} {model} />
 		</div>
@@ -202,7 +193,7 @@
 		<!-- Controls -->
 		<div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm md:mt-0 mt-2">
 			{#if mode === PlaygroundMode.Translator}
-				<Translator {model} />
+				<Translator {model} {modelReady} />
 			{:else if mode === PlaygroundMode.Practice}
 				<Practice {model} />
 			{:else if mode === PlaygroundMode.Interactive}

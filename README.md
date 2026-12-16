@@ -19,7 +19,7 @@ Demo: https://pupa.martinikf.com/
 
 ## Developing
 
-Use Node.js 24 LTS and npm with the checked-in lockfile.
+Use Node.js 26 LTS (recommended) and npm with the checked-in lockfile. Node.js 24 and 25 also work for local development.
 
 ```bash
 npm ci

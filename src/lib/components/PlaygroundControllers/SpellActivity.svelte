@@ -10,11 +10,11 @@
 	 * Requires the AnimatedModel component to be passed as a prop
 	 */
 
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import type { GestureProbability } from '$lib/models/GestureProbability';
-	import { Language } from '$lib/models/Word';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import type { GestureProbability } from '#lib/models/GestureProbability.ts';
+	import { Language } from '#lib/models/Word.ts';
 	import { Alert, Button, Input } from 'flowbite-svelte';
-	import { keepOnlyLetters, removeFormating } from '$lib/helpers/TextHelper';
+	import { keepOnlyLetters, removeFormating } from '#lib/helpers/TextHelper.ts';
 
 	// Component props
 	export let model: Model;

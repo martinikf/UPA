@@ -9,18 +9,17 @@
 	 * Provides settings for API endpoints and model selection.
 	 */
 
-	import { beforeNavigate } from '$app/navigation';
 
-	import GestureRecognition from '$lib/components/Recognition/GestureRecognition.svelte';
+	import GestureRecognition from '#lib/components/Recognition/GestureRecognition.svelte';
 
 	// Import required components
-	import Scene from '$lib/components/Animation/Scene.svelte';
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import ControlRow from '$lib/components/Animation/ControlRow.svelte';
+	import Scene from '#lib/components/Animation/Scene.svelte';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import ControlRow from '#lib/components/Animation/ControlRow.svelte';
 
 	// Import types and helpers
-	import type { GestureProbability } from '$lib/models/GestureProbability';
-	import { Language } from '$lib/models/Word';
+	import type { GestureProbability } from '#lib/models/GestureProbability.ts';
+	import { Language } from '#lib/models/Word.ts';
 	import {
 		A,
 		Accordion,
@@ -36,7 +35,7 @@
 		P,
 		Toggle
 	} from 'flowbite-svelte';
-	import { convertRecognitionsToText, MIN_GROUP_LENGTH } from '$lib/helpers/CSLR';
+	import { convertRecognitionsToText, MIN_GROUP_LENGTH } from '#lib/helpers/CSLR.ts';
 
 	// Component references
 	let scene: Scene;
@@ -338,15 +337,6 @@
 		}
 	}
 
-	/**
-	 * Svelte lifecycle function called before navigating away from the page.
-	 * Ensures the webcam is disabled to release the resource.
-	 */
-	beforeNavigate(() => {
-		if(gestureRecognition){
-			gestureRecognition.disableCam();
-		}
-	});
 </script>
 
 <!-- Attach the event listener to the window -->

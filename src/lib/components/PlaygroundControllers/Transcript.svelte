@@ -10,11 +10,11 @@
 	 *
 	 * @prop {Model} model - Instance of the AnimatedModel component for playing back animations.
 	 */
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
 	import { Button, P } from 'flowbite-svelte';
-	import type { GestureProbability } from '$lib/models/GestureProbability';
-	import { Language } from '$lib/models/Word';
-	import { convertRecognitionsToText } from '$lib/helpers/CSLR';
+	import type { GestureProbability } from '#lib/models/GestureProbability.ts';
+	import { Language } from '#lib/models/Word.ts';
+	import { convertRecognitionsToText } from '#lib/helpers/CSLR.ts';
 
 	/** Instance of the AnimatedModel component, passed as a prop. */
 	export let model: Model;

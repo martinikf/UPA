@@ -6,7 +6,7 @@ import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
 export default [
-	{ ignores: ['build/**', '.svelte-kit/**', 'static/**', 'coverage/**', 'playwright-report/**'] },
+	{ ignores: ['**/.venv/**', 'build/**', '.svelte-kit/**', 'static/**', 'coverage/**', 'playwright-report/**'] },
 	js.configs.recommended,
 	...ts.configs['flat/recommended'],
 	...svelte.configs.recommended,

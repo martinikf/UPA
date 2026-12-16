@@ -10,11 +10,11 @@
 	 * @prop {Word[]} data - Array containing all available Word objects (signs/vocabulary).
 	 */
 
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import { Word, Language } from '$lib/models/Word';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import { Word, Language } from '#lib/models/Word.ts';
 	import { Alert, Button, Checkbox, Heading, Input, P } from 'flowbite-svelte';
-	import { replaceCzechDiacriticsAndNormalize } from '$lib/helpers/TextHelper';
-	import LanguageSelector from '$lib/components/Shared/LanguageSelector.svelte';
+	import { replaceCzechDiacriticsAndNormalize } from '#lib/helpers/TextHelper.ts';
+	import LanguageSelector from '#lib/components/Shared/LanguageSelector.svelte';
 
 	// Component props
 	/** Instance of the AnimatedModel component, passed as a prop. */
