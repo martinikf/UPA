@@ -2,8 +2,8 @@
 import * as tf from '@tensorflow/tfjs';
 import type { LayersModel } from '@tensorflow/tfjs';
 
-import type { Classificator } from '$lib/handlers/Classificator';
-import { GestureProbability } from '$lib/models/GestureProbability';
+import type { Classificator } from '#lib/handlers/Classificator.ts';
+import { GestureProbability } from '#lib/models/GestureProbability.ts';
 
 /** Supported letters for gesture recognition */
 const letters = [

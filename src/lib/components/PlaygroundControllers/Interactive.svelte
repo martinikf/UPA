@@ -6,11 +6,11 @@
 	 *
 	 * Requires the AnimatedModel component to be passed as a prop
 	 */
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import { Language } from '$lib/models/Word';
-	import type { GestureProbability } from '$lib/models/GestureProbability';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import { Language } from '#lib/models/Word.ts';
+	import type { GestureProbability } from '#lib/models/GestureProbability.ts';
 	import { Alert, Button, Input } from 'flowbite-svelte';
-	import { keepOnlyLetters } from '$lib/helpers/TextHelper';
+	import { keepOnlyLetters } from '#lib/helpers/TextHelper.ts';
 
 	// Component props
 	export let model: Model;
@@ -158,10 +158,10 @@
 		/>
 
 		<div class="grid grid-cols-2 gap-3">
-			<Button color="primary" class="w-full" on:click={start}>
+			<Button color="primary" class="w-full" onclick={start}>
 				Spustit
 			</Button>
-			<Button color="blue" class="w-full" on:click={replay} disabled="{currentChar.length < 1}">
+			<Button color="blue" class="w-full" onclick={replay} disabled="{currentChar.length < 1}">
 				Přehrát znovu
 			</Button>
 		</div>

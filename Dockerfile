@@ -1,4 +1,4 @@
-FROM node:18-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 
 COPY package*.json .
@@ -8,10 +8,10 @@ RUN npm ci
 COPY . .
 
 RUN NODE_OPTIONS=--max_old_space_size=4096 npm run build
-RUN npm prune --production
+RUN npm prune --omit=dev
 
 
-FROM node:18-alpine
+FROM node:26-alpine
 WORKDIR /app
 
 COPY --from=builder /app/build build/

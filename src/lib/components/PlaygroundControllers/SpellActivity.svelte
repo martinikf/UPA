@@ -10,11 +10,11 @@
 	 * Requires the AnimatedModel component to be passed as a prop
 	 */
 
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import type { GestureProbability } from '$lib/models/GestureProbability';
-	import { Language } from '$lib/models/Word';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import type { GestureProbability } from '#lib/models/GestureProbability.ts';
+	import { Language } from '#lib/models/Word.ts';
 	import { Alert, Button, Input } from 'flowbite-svelte';
-	import { keepOnlyLetters, removeFormating } from '$lib/helpers/TextHelper';
+	import { keepOnlyLetters, removeFormating } from '#lib/helpers/TextHelper.ts';
 
 	// Component props
 	export let model: Model;
@@ -196,7 +196,7 @@
 		</div>
 
 		<div class="grid grid-cols-1 gap-4">
-			<Button color="primary" class="w-full" on:click={newWordOnClick}>
+			<Button color="primary" class="w-full" onclick={newWordOnClick}>
 				Vytvořit nové náhodné slovo
 			</Button>
 
@@ -212,7 +212,7 @@
 				<Button
 					color="green"
 					class="w-full mt-2"
-					on:click={customWordOnClick}
+					onclick={customWordOnClick}
 					disabled={customWord.length < 1}
 				>
 					Nastavit vlastní slovo
@@ -221,7 +221,7 @@
 
 			<div class="border-b border-gray-200 dark:border-gray-700 my-2"></div>
 
-			<Button color="blue" class="w-full" on:click={showWord}>
+			<Button color="blue" class="w-full" onclick={showWord}>
 				Ukázat aktuální slovo v animaci
 			</Button>
 		</div>

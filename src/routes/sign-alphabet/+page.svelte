@@ -17,7 +17,7 @@
 		V&nbsp;české prstové abecedě existují dvě hlavní varianty:
 	</P>
 
-	<List tag="ul" list="none" class="space-y-6">
+	<List tag="ul" class="list-none space-y-6">
 		<Li class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 shadow-sm">
 			<Heading tag="h3" class="text-2xl font-semibold dark:text-white mb-2">Jednoruční prstová abeceda:</Heading>
 			<P class="text-gray-600 dark:text-gray-400">

@@ -1,13 +1,13 @@
 <script lang="ts">
 
-	import GestureRecognition from '$lib/components/Recognition/GestureRecognition.svelte';
+	import GestureRecognition from '#lib/components/Recognition/GestureRecognition.svelte';
 
-	import Scene from '$lib/components/Animation/Scene.svelte';
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import ControlRow from '$lib/components/Animation/ControlRow.svelte';
+	import Scene from '#lib/components/Animation/Scene.svelte';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import ControlRow from '#lib/components/Animation/ControlRow.svelte';
 
 	// Import types
-	import type { GestureProbability } from '$lib/models/GestureProbability';
+	import type { GestureProbability } from '#lib/models/GestureProbability.ts';
 
 
 	let scene: Scene;
@@ -64,15 +64,15 @@
 		</div>
 	</div>
 
-	<button on:click={reset}>Reset</button>
+	<button onclick={reset}>Reset</button>
 	<ul>
-		{#each sorted as key}
+		{#each sorted as key (key)}
 			<li>{key}: {letterFrequency[key]}</li>
 		{/each}
 	</ul>
 
 	<ul>
-	{#each lastMsg as value}
+	{#each lastMsg as value (value)}
 		<li>{value.letter} : {value.probability}</li>
 	{/each}
 	</ul>

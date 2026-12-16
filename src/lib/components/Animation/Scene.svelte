@@ -14,8 +14,7 @@
 	import { OrbitControls } from '@threlte/extras';
 
 	import Model from './AnimatedModel.svelte';
-	import AbsoluteCenteredLoadingCircle from '$lib/components/Shared/AbsoluteCenteredLoadingCircle.svelte';
-	import { onMount } from 'svelte';
+	import AbsoluteCenteredLoadingCircle from '#lib/components/Shared/AbsoluteCenteredLoadingCircle.svelte';
 
 	/** Output binding that holds the instance of the child AnimatedModel component. */
 	export let model: Model;
@@ -25,22 +24,10 @@
 	/** Input binding receiving the currently played letter from the AnimatedModel child component. */
 	let letterDisplay: string = '';
 
-	/** State variable to manage the initial loading indicator visibility. */
-	let initDelay = true;
-
-	/**
-	 * Svelte lifecycle function runs after the component mounts.
-	 * Used here to hide the initial loading indicator after a short delay,
-	 * allowing time for the 3D model to potentially load/initialize.
-	 */
-	onMount(() => {
-		setTimeout(() => {
-			initDelay = false;
-		}, 500)});
-
+	export let ready = false;
 </script>
 
-{#if !model || initDelay}
+{#if !ready}
 	<AbsoluteCenteredLoadingCircle />
 {/if}
 
@@ -51,7 +38,7 @@
 
 	<T.AmbientLight intensity={5} />
 
-	<Model bind:this={model} bind:letterDisplay />
+	<Model bind:this={model} bind:letterDisplay bind:ready />
 </Canvas>
 
 {#if showLetter && model}

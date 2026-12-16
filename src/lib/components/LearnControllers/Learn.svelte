@@ -14,10 +14,10 @@
 	 * Requires Model and Data
 	 */
 
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import { Language, Word } from '$lib/models/Word';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import { Language, Word } from '#lib/models/Word.ts';
 	import { Button, Heading, P } from 'flowbite-svelte';
-	import LanguageSelector from '$lib/components/Shared/LanguageSelector.svelte';
+	import LanguageSelector from '#lib/components/Shared/LanguageSelector.svelte';
 
 	// Component props
 	export let model: Model;
@@ -140,7 +140,7 @@
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 				<Button
 					color="blue"
-					on:click={play}
+					onclick={play}
 					disabled={everythingLearned}
 					class="w-full {everythingLearned ? 'opacity-50 cursor-not-allowed' : ''}"
 				>
@@ -149,7 +149,7 @@
 
 				<Button
 					color="primary"
-					on:click={markAsLearned}
+					onclick={markAsLearned}
 					disabled={everythingLearned}
 					class="w-full {everythingLearned ? 'opacity-50 cursor-not-allowed' : ''}"
 				>

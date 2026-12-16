@@ -10,11 +10,11 @@
 	 * @prop {Word[]} data - Array containing all available Word objects (signs/vocabulary).
 	 */
 
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import { Word, Language } from '$lib/models/Word';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import { Word, Language } from '#lib/models/Word.ts';
 	import { Alert, Button, Checkbox, Heading, Input, P } from 'flowbite-svelte';
-	import { replaceCzechDiacriticsAndNormalize } from '$lib/helpers/TextHelper';
-	import LanguageSelector from '$lib/components/Shared/LanguageSelector.svelte';
+	import { replaceCzechDiacriticsAndNormalize } from '#lib/helpers/TextHelper.ts';
+	import LanguageSelector from '#lib/components/Shared/LanguageSelector.svelte';
 
 	// Component props
 	/** Instance of the AnimatedModel component, passed as a prop. */
@@ -30,7 +30,7 @@
 
 	let messageVisible : boolean = false;
 	let messageString : string = '';
-	let messageColor : string = '';
+	let messageColor: 'red' | 'green' = 'green';
 
 	/**
 	 * Pre-filtered dictionary containing only the learned words, organized by language.
@@ -85,7 +85,7 @@
 	 * Displays a feedback message (Alert) for a short duration.
 	 * @param str - The message string to display.
 	 */
-	function displayMessage(str: string, color: string){
+	function displayMessage(str: string, color: 'red' | 'green'){
 		messageString = str;
 		messageColor = color;
 
@@ -160,7 +160,7 @@
 				color="primary"
 				class="w-full"
 				disabled={(learnedLanguageSets[selectedLanguageSet].length === 0 && !practiceAllSigns)}
-				on:click={createNewSentence}
+				onclick={createNewSentence}
 			>
 				Spustit
 			</Button>
@@ -168,7 +168,7 @@
 			<Button
 				color="blue"
 				class="w-full"
-				on:click={replayAnimation}
+				onclick={replayAnimation}
 				disabled={sentence.length < 1}
 			>
 				Přehrát znovu
@@ -193,7 +193,7 @@
 			<Button
 				color="green"
 				class="w-full md:col-span-2"
-				on:click={checkAnswer}
+				onclick={checkAnswer}
 				disabled={userInput.length < 1 || sentence.length < 1}
 			>
 				Zkontrolovat

@@ -9,18 +9,17 @@
 	 * Provides settings for API endpoints and model selection.
 	 */
 
-	import { beforeNavigate } from '$app/navigation';
 
-	import GestureRecognition from '$lib/components/Recognition/GestureRecognition.svelte';
+	import GestureRecognition from '#lib/components/Recognition/GestureRecognition.svelte';
 
 	// Import required components
-	import Scene from '$lib/components/Animation/Scene.svelte';
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import ControlRow from '$lib/components/Animation/ControlRow.svelte';
+	import Scene from '#lib/components/Animation/Scene.svelte';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import ControlRow from '#lib/components/Animation/ControlRow.svelte';
 
 	// Import types and helpers
-	import type { GestureProbability } from '$lib/models/GestureProbability';
-	import { Language } from '$lib/models/Word';
+	import type { GestureProbability } from '#lib/models/GestureProbability.ts';
+	import { Language } from '#lib/models/Word.ts';
 	import {
 		A,
 		Accordion,
@@ -36,7 +35,7 @@
 		P,
 		Toggle
 	} from 'flowbite-svelte';
-	import { convertRecognitionsToText, MIN_GROUP_LENGTH } from '$lib/helpers/CSLR';
+	import { convertRecognitionsToText, MIN_GROUP_LENGTH } from '#lib/helpers/CSLR.ts';
 
 	// Component references
 	let scene: Scene;
@@ -338,19 +337,10 @@
 		}
 	}
 
-	/**
-	 * Svelte lifecycle function called before navigating away from the page.
-	 * Ensures the webcam is disabled to release the resource.
-	 */
-	beforeNavigate(() => {
-		if(gestureRecognition){
-			gestureRecognition.disableCam();
-		}
-	});
 </script>
 
 <!-- Attach the event listener to the window -->
-<svelte:window on:keydown={handleKeyPress} />
+<svelte:window onkeydown={handleKeyPress} />
 
 
 <main class="max-w-7xl mx-auto px-4 pb-8 relative">
@@ -361,7 +351,7 @@
 			<div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm order-2 md:order-1">
 
 				<div class="flex justify-center">
-					<Toggle checked={webcamOn} on:change={webcamToggle} class="mb-2" color="red" disabled={disabledToggle}>
+					<Toggle checked={webcamOn} onchange={webcamToggle} class="mb-2" color="red" disabled={disabledToggle}>
 						<span class="text-sm text-gray-600 dark:text-gray-300">
 							{webcamOn ? 'Kamera zapnuta' : 'Kamera vypnuta'}
 						</span>
@@ -376,9 +366,9 @@
 
 				<div class="space-y-3 flex flex-col-reverse md:flex-col">
 					<div class="space-y-3">
-						<Button class="md:w-full md:relative fixed md:bottom-0 bottom-2 md:right-0 right-2 w-1/4 z-40 h-16 md:h-auto" color="primary" on:click={send} disabled={!webcamOn}>Odeslat zprávu</Button>
-						<Button class="w-full" color="blue" on:click={reset}>Odstranit aktuální zprávu</Button>
-						<Button class="w-full" color="red" on:click={resetChat}>Restartovat historii</Button>
+						<Button class="md:w-full md:relative fixed md:bottom-0 bottom-2 md:right-0 right-2 w-1/4 z-40 h-16 md:h-auto" color="primary" onclick={send} disabled={!webcamOn}>Odeslat zprávu</Button>
+						<Button class="w-full" color="blue" onclick={reset}>Odstranit aktuální zprávu</Button>
+						<Button class="w-full" color="red" onclick={resetChat}>Restartovat historii</Button>
 					</div>
 					<div class="flex flex-col space-y-3">
 						<Checkbox bind:checked={showLetter} class="text-gray-700 dark:text-gray-300 flex flex-row justify-end md:justify-start">Zobrazit přehrávaný znak</Checkbox>
@@ -390,7 +380,7 @@
 			<!-- API Settings -->
 			<Accordion class="bg-white dark:bg-gray-800 p-2 rounded-lg shadow-sm space-y-4 order-1 md:order-2">
 				<AccordionItem open>
-					<span slot="header">Nastavení modelu</span>
+					{#snippet header()}Nastavení modelu{/snippet}
 					<Toggle bind:checked={useOpenAi} class="w-full text-sm">OpenAI API</Toggle>
 					{#if useOpenAi}
 						<div class="space-y-4">
@@ -439,7 +429,7 @@
 		<div class="md:mt-12 mt-2">
 			<div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm h-[625px] flex flex-col">
 				<div class="overflow-y-auto flex-1 space-y-4 messages">
-					{#each chatHistory.slice(1) as message}
+					{#each chatHistory.slice(1) as message (message)}
 						<div class="p-4 rounded-lg {message.role === 'user' ? 'bg-blue-50 dark:bg-gray-700 ml-6' : 'bg-gray-50 dark:bg-gray-700 mr-6'}">
 							<Heading tag="h5" class="text-sm font-medium mb-2">{message.role === 'user' ? 'Vy' : 'Asistent'}</Heading>
 							<P class="text-gray-700 dark:text-gray-300">

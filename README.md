@@ -19,8 +19,10 @@ Demo: https://pupa.martinikf.com/
 
 ## Developing
 
+Use Node.js 26 LTS (recommended) and npm with the checked-in lockfile. Node.js 24 and 25 also work for local development.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -33,6 +35,18 @@ npm run build
 ```
 
 You can preview the production build with `npm run preview`.
+
+## Testing
+
+```bash
+npm run check
+npm run lint
+npm run build
+npx playwright install chromium
+npm test
+```
+
+The Playwright tests run the production Node server. The dev and build scripts copy the matching MediaPipe and Draco runtime files from the installed packages.
 
 ## Docker
 

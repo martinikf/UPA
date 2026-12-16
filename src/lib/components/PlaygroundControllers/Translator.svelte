@@ -5,13 +5,14 @@
 	 *
 	 * Requires the AnimatedModel component to be passed as a prop
 	 */
-	import Model from '$lib/components/Animation/AnimatedModel.svelte';
-	import { Language } from '$lib/models/Word';
+	import Model from '#lib/components/Animation/AnimatedModel.svelte';
+	import { Language } from '#lib/models/Word.ts';
 	import { Button, Input } from 'flowbite-svelte';
-	import LanguageSelector from '$lib/components/Shared/LanguageSelector.svelte';
-	import { keepOnlyLetters, removeFormating } from '$lib/helpers/TextHelper';
+	import LanguageSelector from '#lib/components/Shared/LanguageSelector.svelte';
+	import { keepOnlyLetters, removeFormating } from '#lib/helpers/TextHelper.ts';
 
 	export let model: Model;
+	export let modelReady: boolean;
 
 	// User input variables
 	let textInput: string = '';
@@ -44,8 +45,8 @@
 		<Button
 			color="primary"
 			class="w-full"
-			on:click={translate}
-			disabled="{textInput.trim().length < 1}"
+			onclick={translate}
+			disabled={!modelReady || textInput.trim().length < 1}
 		>
 			Přeložit
 		</Button>
